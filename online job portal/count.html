@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post Jobs Dashboard</title>
+  <style>
+    .job-box {
+      padding: 1rem;
+      margin: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f0f0f0;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Companies & Registered Candidates</h2>
+
+  <div id="jobCounts">
+    <!-- Dynamic content here -->
+  </div>
+
+  <script>
+    const companies = ["Google", "Microsoft", "Amazon"];
+    const counts = JSON.parse(localStorage.getItem("registrationCounts")) || {};
+
+    const container = document.getElementById("jobCounts");
+
+    companies.forEach(company => {
+      const count = counts[company] || 0;
+      const div = document.createElement("div");
+      div.className = "job-box";
+      div.innerHTML = `<strong>${company}</strong><br>Registered Candidates: ${count}`;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>

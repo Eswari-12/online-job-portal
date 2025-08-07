@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Portal - Welcome</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to JobFinder Portal</h1>
+    <p>Please select your role:</p>
+    <div class="buttons">
+     
+      <a href="find.html" class="btn">I want to find jobs</a>
+      <a href="post.html" class="btn">I want to post jobs</a>
+    </div>
+  </div>
+
+  <script>
+    function navigate(role) {
+      // You could also use sessionStorage to store role if needed
+      window.location.href = "index.html"; // Redirect to main site
+    }
+  </script>
+</body>
+</html>

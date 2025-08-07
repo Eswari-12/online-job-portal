@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Job Portal</title>
+  <link rel="stylesheet" href="find.css" />
+</head>
+<body>
+  <header>
+    <h1>JobFinder Portal</h1>
+  </header>
+
+  <main>
+    <section class="search">
+        <input type="text" id="searchInput" placeholder="Search jobs..." />
+        
+        <a href="register.html" class="btn">show jobs</a>
+      </section>
+      
+      <section class="job-listings" id="jobList">
+        <!-- Job cards will be injected here -->
+      </section>
+    
+
+    <section class="post-job">
+      <h2>Post a Job</h2>
+      <form id="jobForm">
+        <input type="text" id="title" placeholder="Job Title" required />
+        <input type="text" id="company" placeholder="Company Name" required />
+        <textarea id="description" placeholder="Job Description" required></textarea>
+        <button type="submit">Post Job</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="find.js"></script>
+</body>
+</html>

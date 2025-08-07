@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidate Registration</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0077cc;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 1.5rem;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0077cc;
+    }
+
+    .gender-options {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 1rem;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Candidate Registration Form</header>
+
+  <main>
+    <form id="registrationForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email ID:</label>
+      <input type="email" id="email" required>
+
+      <label for="mobile">Mobile Number:</label>
+      <input type="tel" id="mobile" pattern="[0-9]{10}" required>
+
+      <label for="company">Company Applying To:</label>
+      <select id="company" required>
+        <option value="">--Select Company--</option>
+        <option value="Google">Google</option>
+        <option value="Microsoft">Microsoft</option>
+        <option value="Amazon">Amazon</option>
+      </select>
+
+      <label>Gender:</label>
+      <div class="gender-options">
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+
+      <label for="tenth">10th Percentage:</label>
+      <input type="number" id="tenth" step="0.01" required>
+
+      <label for="twelfth">12th Percentage:</label>
+      <input type="number" id="twelfth" step="0.01" required>
+
+      <label for="cgpa">Degree CGPA:</label>
+      <input type="number" id="cgpa" step="0.01" required>
+
+      <label for="location">Native Location:</label>
+      <input type="text" id="location" required>
+
+      <label for="resume">Upload Resume:</label>
+      <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const mobile = document.getElementById("mobile").value;
+      const company = document.getElementById("company").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+      const dob = document.getElementById("dob").value;
+      const tenth = document.getElementById("tenth").value;
+      const twelfth = document.getElementById("twelfth").value;
+      const cgpa = document.getElementById("cgpa").value;
+      const location = document.getElementById("location").value;
+      const resume = document.getElementById("resume").files[0];
+
+      // Update registration count in localStorage
+      let counts = JSON.parse(localStorage.getItem("registrationCounts")) || {};
+      counts[company] = (counts[company] || 0) + 1;
+      localStorage.setItem("registrationCounts", JSON.stringify(counts));
+
+      alert(`✅ Registered successfully for ${company}!\nCandidate: ${name}`);
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>

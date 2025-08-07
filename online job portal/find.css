@@ -1,0 +1,109 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+  }
+  
+  header {
+    background-color: #0077cc;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  .search {
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  .search input {
+    width: 60%;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+  
+  .job-listings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .job-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    width: 300px;
+  }
+  
+  .post-job {
+    padding: 1rem;
+    background-color: #fff;
+    margin: 1rem;
+    border-radius: 8px;
+  }
+  
+  .post-job h2 {
+    margin-top: 0;
+  }
+  
+  .post-job input,
+  .post-job textarea {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+  
+  .post-job button {
+    padding: 0.5rem 1rem;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .post-job button:hover {
+    background-color: #005fa3;
+  }
+  /* Basic button style */
+button, .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 10px 0;
+  background-color: #0077cc;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+button:hover, .btn:hover {
+  background-color: #005fa3;
+  transform: scale(1.03);
+}
+
+/* Active click effect */
+button:active, .btn:active {
+  background-color: #004f88;
+  transform: scale(0.98);
+}
+
+/* Optional outline button variant */
+.btn-outline {
+  background-color: transparent;
+  color: #0077cc;
+  border: 2px solid #0077cc;
+}
+
+.btn-outline:hover {
+  background-color: #0077cc;
+  color: white;
+}
